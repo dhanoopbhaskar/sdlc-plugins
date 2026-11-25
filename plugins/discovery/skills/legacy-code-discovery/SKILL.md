@@ -279,7 +279,7 @@ type: Discovery Ledger
 title: Discovery Coverage Ledger
 description: Shard plan, depth, state, and coverage accounting for this discovery.
 evidence: unknown  # coverage is not verified until shards complete
-generated: { by: legacy-code-discovery/0.3.0, at: 2026-11-03T10:00:00Z }
+generated: { by: legacy-code-discovery/0.4.0, at: 2026-11-03T10:00:00Z }
 status: draft
 ---
 ```

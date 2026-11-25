@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Software Development Lifecycle Plugins marketplace",
-    "version": "0.3.0"
+    "version": "0.4.0"
   },
   "plugins": [
     {
       "name": "sdlc",
       "description": "Core SDLC skills: planning, root-cause investigation, completion verification, merge-gate review, and behavioral guardrails.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source": "./plugins/sdlc",
       "author": {
         "name": "Dhanoop Bhaskar",
@@ -37,7 +37,7 @@
     {
       "name": "discovery",
       "description": "Evidence-graded discovery of unfamiliar and legacy systems: reconnaissance, project profiles, mapping, migration seams, and OKF documentation.",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "source": "./plugins/discovery",
       "author": {
         "name": "Dhanoop Bhaskar",
@@ -58,6 +58,30 @@
         "cartography",
         "profile",
         "risk"
+      ]
+    },
+    {
+      "name": "bmad",
+      "description": "BMAD delivery lifecycle conductor: detect the project model, keep a durable ledger, present a phase/action menu with gates, hand off to the right skill, and validate artifacts.",
+      "version": "0.4.0",
+      "source": "./plugins/bmad",
+      "author": {
+        "name": "Dhanoop Bhaskar",
+        "email": "dhaskarbhaskar@gmail.com",
+        "url": "https://dhanoopbhaskar.com"
+      },
+      "homepage": "https://github.com/dhanoopbhaskar/sdlc-plugins",
+      "repository": "https://github.com/dhanoopbhaskar/sdlc-plugins",
+      "license": "MIT",
+      "keywords": [
+        "bmad",
+        "sdlc",
+        "skills",
+        "planning",
+        "lifecycle",
+        "conductor",
+        "gates",
+        "handoff"
       ]
     }
   ]

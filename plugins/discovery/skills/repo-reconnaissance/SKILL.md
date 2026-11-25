@@ -240,7 +240,7 @@ resource: https://github.com/acme/billing
 repo: acme-billing
 commit: 8f3c2a1b9d4e6f708192a3b4c5d6e7f80912a3b4
 evidence: confirmed
-generated: { by: repo-reconnaissance/0.3.0, at: 2026-11-03T10:00:00Z }
+generated: { by: repo-reconnaissance/0.4.0, at: 2026-11-03T10:00:00Z }
 status: draft
 sources:
   - id: src-1

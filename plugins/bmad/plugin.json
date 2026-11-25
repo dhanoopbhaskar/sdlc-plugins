@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "bmad",
+  "version": "0.4.0",
+  "description": "BMAD delivery lifecycle conductor: detect the project model, keep a durable ledger, present a phase/action menu with gates, hand off to the right skill, and validate artifacts.",
+  "author": {
+    "name": "Dhanoop Bhaskar",
+    "email": "dhaskarbhaskar@gmail.com",
+    "url": "https://dhanoopbhaskar.com"
+  },
+  "homepage": "https://github.com/dhanoopbhaskar/sdlc-plugins",
+  "repository": "https://github.com/dhanoopbhaskar/sdlc-plugins",
+  "license": "MIT",
+  "keywords": [
+    "bmad",
+    "sdlc",
+    "skills",
+    "planning",
+    "lifecycle",
+    "conductor",
+    "gates",
+    "handoff"
+  ]
+}

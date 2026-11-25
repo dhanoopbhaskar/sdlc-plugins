@@ -2,18 +2,20 @@
 
 Software Development Lifecycle (SDLC) plugins for AI coding agents, packaged using the [Agent Plugins](https://agent-plugins.org/) spec (v1.0.0).
 
-This repository publishes two plugins:
+This repository publishes three plugins:
 
 | Plugin | What it is for | Skills |
 | --- | --- | --- |
 | `sdlc` | Day-to-day change work: plan the change, investigate failures, verify completion, and keep diffs honest before merge. | `sdlc-behavior-principles`, `plan`, `merge-gate`, `investigate`, `verify-task` |
 | `discovery` | Understanding an unfamiliar or legacy estate before a migration. | `repo-reconnaissance`, `system-cartography`, `migration-seams`, `legacy-code-discovery`, `code-documenter` |
+| `bmad` | Conducting the BMAD delivery lifecycle from one durable ledger: model detection, role-filtered menus, gates, and validated handoffs to installed BMAD skills. | `bmad-sdlc` |
 
 ## Which plugins do I need?
 
 - **Installing only one?** Install `sdlc`. It is the smaller, always-useful set and covers the plan → implement → investigate → review → verify loop.
 - **Doing migration or due-diligence work?** Install `sdlc` plus `discovery`. The discovery skills produce the evidence bundle; they do not replace the review gate.
-- **Want the whole loop?** Install both. `merge-gate` is designed to consume the same evidence vocabulary the other skills produce.
+- **Running BMAD?** Add `bmad`. It coordinates the BMAD skills installed in the project; it does not replace them, and it is independent of `sdlc` and `discovery`. Without a project-local BMAD installation it can plan, but skill-dependent actions stay blocked.
+- **Want the whole loop?** Install all three. `merge-gate` is designed to consume the same evidence vocabulary the other skills produce, and the BMAD conductor hands work to the installed BMAD skills rather than duplicating them.
 
 The plugins are versioned in lockstep: one version, one changelog, one release tag.
 
@@ -41,9 +43,17 @@ The plugins are versioned in lockstep: one version, one changelog, one release t
 
 The discovery skills are stack-neutral and scale from a single repository to monorepos and multi-repo estates.
 
+### `bmad`
+
+| Skill | Description |
+| --- | --- |
+| [bmad-sdlc](plugins/bmad/skills/bmad-sdlc/SKILL.md) | Conducts the BMAD delivery lifecycle from a durable workstream ledger: detects the installed BMAD model, presents a role-filtered phase/action menu with computed gates, validates handoffs, and supports headless runs. |
+
+`bmad-sdlc` owns SDLC state, not BMAD ticket status: BMAD artifacts remain the source of truth, and every gate decision, override, and handoff is written to the ledger and its append-only audit trail. Deterministic state changes go through `sdlc_plan.py`, which requires [uv](https://docs.astral.sh/uv/) and Python 3.11+ (its YAML dependency is declared inline); without `uv`, the documented hand-edit fallback applies.
+
 ## Installation
 
-Add this repository as a plugin source in a client that supports the Agent Plugins spec, then enable `sdlc` and, if needed, `discovery`. Consult your client's documentation for how to register a plugin by Git URL, local path, or repository subdirectory.
+Add this repository as a plugin source in a client that supports the Agent Plugins spec, then enable `sdlc`, plus `discovery` or `bmad` when the work calls for them. Consult your client's documentation for how to register a plugin by Git URL, local path, or repository subdirectory.
 
 ### GitHub Copilot CLI
 
@@ -53,9 +63,10 @@ This repository is also published as a [plugin marketplace](.github/plugin/marke
 copilot plugin marketplace add dhanoopbhaskar/sdlc-plugins
 copilot plugin install sdlc@sdlc-plugins
 copilot plugin install discovery@sdlc-plugins
+copilot plugin install bmad@sdlc-plugins
 ```
 
-Install `discovery` only when the task is migration or due-diligence work.
+Install `discovery` only when the task is migration or due-diligence work. Install `bmad` only when the project already uses BMAD; its skill-dependent actions are blocked until the project-local BMAD skills are present.
 
 ## Usage
 
@@ -68,6 +79,7 @@ Once installed, skills are picked up automatically by the agent when their `desc
 - Ask the agent to review a diff before merging and it will run `merge-gate`.
 - Ask the agent to document a codebase and it will apply the `code-documenter` workflow.
 - Ask the agent to map a legacy system before a migration and it will apply `legacy-code-discovery`, scaling its survey with `repo-reconnaissance`, `system-cartography`, and `migration-seams`.
+- Ask "where are we in the delivery lifecycle", "continue the SDLC", or "start a new product with BMAD" and it will use `bmad-sdlc` to load the durable ledger, resolve the current role, and present the next legal action and gate.
 
 `plan` and `repo-reconnaissance` can create `.sdlc/profile.json`, a committed, user-owned description of the project's stacks, commands, risk paths, and exclusions. `merge-gate` reads it from the base commit and never executes commands that appear only in the reviewed tree. A base-profile command is provenance, not permission: commands run only in a restricted sandbox (no ambient credentials or network) and only after approval binds them to the executable tree. If either is unavailable, the proof is recorded as unavailable, never as a pass.
 
@@ -83,6 +95,17 @@ plugins/
   discovery/
     plugin.json
     skills/
+  bmad/
+    plugin.json           # Plugin manifest
+    skills/
+      bmad-sdlc/
+        SKILL.md
+        customize.toml    # Workflow defaults for the conductor
+        assets/           # Ledger template
+        references/       # Phase map, gate matrix, role overlays, protocols
+        scripts/
+          sdlc_plan.py    # Deterministic ledger, gate, role, and handoff helper
+          tests/          # End-to-end ledger and role-resolution tests
 evals/
   verdict.py              # Validates and recomputes a merge-gate verdict artifact
   investigation.py        # Validates a root-cause investigation report
@@ -100,7 +123,7 @@ tests/
   fixtures/okf-bundle/    # Minimal OKF bundle used by the conformance test
   fixtures/profile/       # Sample .sdlc/profile.json used by the contract check
 .github/plugin/
-  marketplace.json        # Two plugin entries for GitHub Copilot CLI
+  marketplace.json        # Three plugin entries for GitHub Copilot CLI
 .github/workflows/
   validate.yml            # CI validation on push and pull request
 CHANGELOG.md              # Lockstep release history
@@ -117,7 +140,10 @@ python3 evals/run.py --gate=d
 python3 evals/measure.py
 python3 -m unittest discover -s tests -v
 python3 -m unittest discover -s evals -v
+python3 -m unittest discover -s plugins/bmad/skills/bmad-sdlc/scripts/tests -v
 ```
+
+The BMAD helper tests need Python 3.11+ and [uv](https://docs.astral.sh/uv/); each test invokes the helper through `uv run`, which resolves its inline `ruamel.yaml` dependency.
 
 The script validates every plugin root and skill frontmatter, naming, relative and image links (including
 angle-bracket destinations, reference definitions, heading anchors, and bundle-absolute links
@@ -131,7 +157,8 @@ pass. Gate D checks the three root-cause fixtures: the reference report names th
 cites evidence, records the alternatives, and the regression test fails before the fix and
 passes after it. Gate C scores a held-out set supplied by the user; the held-out set is never
 committed and is not used to tune the gate. The same deterministic checks (validator, Gate A,
-Gate D, context budgets, and unit tests) run in CI on every push and pull request.
+Gate D, context budgets, the validator and eval tests, and the BMAD ledger-helper tests) run in
+CI on every push and pull request.
 
 When bumping the plugin version, update every `plugin.json`, the marketplace metadata and
 entries, and any concrete `generated.by` example actors; the validator fails when they drift.

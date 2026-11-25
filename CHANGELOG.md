@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-11-25
+
+### Added
+- `bmad` plugin with the `bmad-sdlc` conductor skill: project-local BMAD model detection, a
+  durable workstream ledger and append-only audit trail, role-filtered phase and action menus,
+  computed gate levels, headless emission, and validated handoffs to installed BMAD skills.
+- `scripts/sdlc_plan.py` ledger helper with `detect`, `init`, `validate`, `summary`, `set`,
+  `append`, `ticket`, `role`, `done`, `migrate`, `resize`, `reconcile`, `verify-return`, and
+  `log`, plus end-to-end ledger and role-resolution test suites.
+- PM, DEV, and QA role overlays for the phase map and gate matrix, a `customize.toml` workflow
+  surface, and an inspectable `assets/plan-template.yaml` ledger shape.
+- README documents the third plugin, the BMAD prerequisite, when to install `bmad` versus
+  `sdlc` and `discovery`, the new structure, and the BMAD helper test command.
+- CI installs `uv` and runs the BMAD ledger-helper tests alongside the other deterministic
+  checks.
+
+### Changed
+- Version `0.3.0` → `0.4.0`, lockstep across all three plugins, the marketplace metadata and
+  entries, and the concrete generated-actor examples.
+- `bmad-sdlc` records a `compatibility` note: skill-dependent actions need a project-local BMAD
+  installation, scripts need `uv` and Python 3.11+, and the skill is independent of `sdlc` and
+  `discovery`.
+
 ## [0.3.0] - 2026-11-06
 
 ### Added

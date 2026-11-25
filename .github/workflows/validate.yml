@@ -29,3 +29,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Test the verdict parser and eval gates
         run: python3 -m unittest discover -s evals -v
+      - name: Install uv for the BMAD ledger helper
+        run: python3 -m pip install uv
+      - name: Test the BMAD ledger helper
+        run: python3 -m unittest discover -s plugins/bmad/skills/bmad-sdlc/scripts/tests -v
